@@ -9,7 +9,7 @@ select
     job_title, 
     job_location, 
     job_schedule_type,
-    salary_year_avg,
+    AVG(salary_year_avg) AS avg_salary,
     job_posted_date,
     company_dim.name as company_name
 from job_postings_fact
@@ -18,6 +18,8 @@ where
     job_title like '%Data Scientist%' AND
     job_location = 'Anywhere' AND
     salary_year_avg IS NOT NULL
+group by 
+    job_postings_fact.job_title
 ORDER BY
     salary_year_avg DESC
 limit 10
